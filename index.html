@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Madrasah Rahmaniyah Supaul – Introduction & Appeal</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #FFF7E6;
+      --green: #0B6B3A;
+      --light-green: #e6f7ee;
+      --text: #1a1a1a;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f3f5f4;
+      font-family: "Merriweather", serif;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .language-bar {
+      width: 100%;
+      background: var(--green);
+      padding: 15px 0;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .language-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 900px;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .lang-btn {
+      background: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--green);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      min-width: 100px;
+    }
+
+    .lang-btn:hover {
+      background: var(--light-green);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .lang-btn.active {
+      background: var(--light-green);
+      box-shadow: 0 0 0 2px var(--green), 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .wrapper {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      flex-direction: column;
+    }
+
+    .card {
+      width: min(100%, 900px);
+      background: var(--cream);
+      border-radius: var(--radius);
+      border: 3px solid var(--green);
+      text-align: left;
+      padding: 40px;
+      color: var(--text);
+      box-shadow: 0 0 30px rgba(11, 107, 58, 0.25),
+                  0 15px 35px rgba(0, 0, 0, 0.1);
+      position: relative;
+      transition: all 0.4s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card.rtl {
+      text-align: right;
+    }
+
+    .title {
+      color: var(--green);
+      font-size: clamp(24px, 4.5vw, 36px);
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 15px;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(11, 150, 80, 0.4),
+                   0 0 15px rgba(11, 180, 100, 0.3),
+                   0 0 20px rgba(11, 200, 120, 0.2);
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .content {
+      font-size: clamp(16px, 2vw, 18px);
+      color: var(--text);
+      text-align: justify;
+      white-space: pre-wrap;
+      transition: all 0.3s ease;
+    }
+
+    .pattern {
+      width: 100%;
+      max-width: 920px;
+      height: 16px;
+      margin-top: 35px;
+      background: repeating-linear-gradient(
+        135deg,
+        var(--green),
+        var(--green) 8px,
+        transparent 8px,
+        transparent 16px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        var(--green),
+        var(--green) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      background-size: 16px 16px;
+      background-blend-mode: multiply;
+      opacity: 0.8;
+      border-radius: 5px;
+    }
+
+    .signature {
+      margin-top: 40px;
+      text-align: right;
+      font-style: italic;
+      border-top: 1px dashed var(--green);
+      padding-top: 20px;
+    }
+
+    .card.rtl .signature {
+      text-align: left;
+    }
+
+    .language-content {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .language-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .card { padding: 25px 20px; }
+      .language-buttons { gap: 10px; }
+      .lang-btn { padding: 8px 15px; min-width: 80px; font-size: 14px; }
+      .wrapper { padding: 30px 15px; }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 20px 15px; }
+      .language-buttons { gap: 8px; }
+      .lang-btn { padding: 7px 12px; min-width: 70px; font-size: 13px; }
+      .content { font-size: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="language-bar">
+    <div class="language-buttons">
+      <button class="lang-btn active" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="ur">اردو</button>
+      <button class="lang-btn" data-lang="hi">हिन्दी</button>
+      <button class="lang-btn" data-lang="ar">العربية</button>
+    </div>
+  </div>
+
+  <main class="wrapper">
+    <article class="card" id="content-card">
+      <!-- English Content -->
+      <div class="language-content active" data-lang="en">
+        <h1 class="title">Madrasah Rahmaniyah Supaul</h1>
+        <div class="subtitle">(One of North India's Ancient, Great, and Well-Known Institutions)</div>
+
+        <div class="content">
+Post Office: Biraul, District Darbhanga, Bihar — Pin Code: 847203
+
+Madrasah Rahmaniyah Supaul is the largest, central, and one of the oldest institutions in North India. Here, the eminent scholars of India have visited from time to time, and after observing the madrasah and its educational system, they expressed great happiness and were compelled to say that "This Madrasah Rahmaniyah Supaul is indeed the throbbing heart of the Muslim Ummah of North Bihar."
+
+It is full of virtues — educating and training the Muslim community, reforming them, awakening them from the slumber of negligence, restoring their confidence in Islam, making them aware of the dangers they face, and presenting timely and correct solutions for them. The continuation of the blessings and influence of this madrasah is extremely necessary because for a successful human and spiritual journey, knowledge is as essential as eyes are for the body and light is for darkness.
+
+Hence, keeping these great objectives in view, Madrasah Rahmaniyah Supaul — to adorn the young generation of the Muslim Ummah with the knowledge of religion and to provide them with moral and spiritual training — is, as always, fully prepared today with glory and dignity, and, taking its bright and shining past as a guiding torch, it is moving forward on the path of progress.
+
+At present, by the grace of Allah, there are a total of 15 departments running in Madrasah Rahmaniyah Supaul, in which a large number of students are acquiring education. For the training and teaching of all these students, 22 experienced teachers are working. Recognizing the sacrifices and struggles of the elders, the responsible authorities of this cradle of knowledge and enlightenment are still determined to take it to even greater heights and to equip it with all the requirements of the modern age.
+
+Therefore, it is requested from the sympathizers of the community and the nation that — for the sake of its development — take a courageous and encouraging step forward, and stand ready for its full nurturing and for bringing about a positive revolution.
+
+Due to the non-collection of donations during the lockdown, the madrasah suffered a loss of two crore rupees, which has not yet been compensated. Hence, we appeal to all the supporters to extend their full cooperation to the madrasah through all kinds of Zakat, donations, and charitable contributions. May Allah grant you the best reward for this.
+
+I am sincerely thankful to all the benefactors of Madrasah Rahmaniyah Supaul. May Allah continue to grant all of you the best ability to do good and bless you with His goodness. Ameen, thumma Ameen.
+        </div>
+
+        <div class="signature">
+          <p>
+          Wassalam<br>
+          Muhammad Shahabuddin Nadwi Az-Hari<br>
+          Acting Mohtamim (Administrator)<br>
+          Madrasah Rahmaniyah Supaul<br>
+          Biraul, District Darbhanga, Bihar
+          </p>
+        </div>
+      </div>
+
+      <!-- Urdu Content -->
+      <div class="language-content" data-lang="ur">
+        <h1 class="title">مدرسہ رحمانیہ سپول</h1>
+        <div class="subtitle">(شمالی ہند کے قدیم، عظیم اور معروف اداروں میں سے ایک)</div>
+
+        <div class="content">
+پوسٹ آفس: برول، ضلع دربھنگہ، بہار — پن کوڈ: 847203
+
+مدرسہ رحمانیہ سپول شمالی ہند کا سب سے بڑا، مرکزی اور قدیم ترین اداروں میں سے ایک ہے۔ یہاں ہندوستان کے نامور علماء وقتاً فوقتاً آتے رہے ہیں، اور مدرسہ اور اس کے تعلیمی نظام کا مشاہدہ کرنے کے بعد وہ بہت خوشی کا اظہار کرتے ہیں اور یہ کہنے پر مجبور ہوئے کہ "مدرسہ رحمانیہ سپول واقعی شمالی بہار کی مسلم امت کا دھڑکتا دل ہے۔"
+
+یہ خوبیوں سے بھرا ہوا ہے - مسلم کمیونٹی کو تعلیم دینا اور تربیت دینا، ان کی اصلاح کرنا، غفلت کی نیند سے بیدار کرنا، اسلام میں ان کا اعتماد بحال کرنا، انہیں درپیش خطرات سے آگاہ کرنا، اور ان کے لیے بروقت اور صحیح حل پیش کرنا۔ اس مدرسے کی برکات اور اثرات کا تسلسل انتہائی ضروری ہے کیونکہ ایک کامیاب انسانی اور روحانی سفر کے لیے علم اتنا ہی ضروری ہے جتنا آنکھیں جسم کے لیے اور روشنی اندھیرے کے لیے۔
+
+لہٰذا، ان عظیم مقاصد کو پیش نظر رکھتے ہوئے، مدرسہ رحمانیہ سپول - مسلم امت کی نئی نسل کو دین کے علم سے آراستہ کرنے اور انہیں اخلاقی اور روحانی تربیت فراہم کرنے کے لیے - ہمیشہ کی طرح، آج بھی عزت و وقار کے ساتھ مکمل طور پر تیار ہے، اور، اپنے روشن اور چمکتے ہوئے ماضی کو رہنما مشعل کے طور پر لے کر، ترقی کے راستے پر آگے بڑھ رہا ہے۔
+
+فی الحال، اللہ کے فضل سے، مدرسہ رحمانیہ سپول میں کل 15 شعبے چل رہے ہیں، جن میں طلباء کی کثیر تعداد تعلیم حاصل کر رہی ہے۔ ان تمام طلباء کی تربیت اور تعلیم کے لیے 22 تجربہ کار اساتذہ کام کر رہے ہیں۔ بزرگوں کی قربانیوں اور جدوجہد کو تسلیم کرتے ہوئے، علم اور روشن خیالی کے اس گہوارے کے ذمہ دار حکام اب بھی اسے مزید بلندیوں پر لے جانے اور جدید دور کی تمام ضروریات سے آراستہ کرنے کے لیے پرعزم ہیں۔
+
+لہٰذا، برادری اور قوم کے ہمدردوں سے گزارش ہے کہ - اس کی ترقی کے لیے - ایک بہادر اور حوصلہ افزا قدم آگے بڑھائیں، اور اس کی مکمل پرورش اور مثبت انقلاب لانے کے لیے تیار کھڑے ہوں۔
+
+لاک ڈاؤن کے دوران چندے کے عدم جمع ہونے کی وجہ سے مدرسے کو دو کروڑ روپے کا نقصان ہوا، جس کا ازالہ ابھی تک نہیں ہو سکا۔ لہٰذا، ہم تمام حامیوں سے اپیل کرتے ہیں کہ وہ ہر قسم کی زکوٰۃ، چندہ، اور خیراتی تعاون کے ذریعے مدرسے کو اپنا بھرپور تعاون فراہم کریں۔ اللہ آپ کو اس کا بہترین اجر عطا فرمائے۔
+
+میں مدرسہ رحمانیہ سپول کے تمام احسان مندوں کا خلوص کے ساتھ شکریہ ادا کرتا ہوں۔ اللہ آپ سب کو نیکی کرنے کی بہترین صلاحیت جاری رکھے اور اپنی بھلائی سے نوازے۔ آمین، ثم آمین۔
+        </div>
+
+        <div class="signature">
+          <p>
+          والسلام<br>
+          محمد شہاب الدین ندوی الازہری<br>
+          قائم مقام مہتمم<br>
+          مدرسہ رحمانیہ سپول<br>
+          برول، ضلع دربھنگہ، بہار
+          </p>
+        </div>
+      </div>
+
+      <!-- Hindi Content -->
+      <div class="language-content" data-lang="hi">
+        <h1 class="title">मदरसा रहमानिया सुपौल</h1>
+        <div class="subtitle">(उत्तर भारत के प्राचीन, महान और प्रसिद्ध संस्थानों में से एक)</div>
+
+        <div class="content">
+डाकघर: बिरौल, जिला दरभंगा, बिहार — पिन कोड: 847203
+
+मदरसा रहमानिया सुपौल उत्तर भारत का सबसे बड़ा, केंद्रीय और सबसे पुराने संस्थानों में से एक है। यहां भारत के प्रतिष्ठित विद्वान समय-समय पर आते रहे हैं, और मदरसे और उसकी शैक्षिक प्रणाली का अवलोकन करने के बाद, उन्होंने बहुत खुशी व्यक्त की और यह कहने के लिए मजबूर हो गए कि "यह मदरसा रहमानिया सुपौल वास्तव में उत्तर बिहार की मुस्लिम उम्माह की धड़कता हुआ दिल है।"
+
+यह गुणों से भरा हुआ है - मुस्लिम समुदाय को शिक्षित करना और प्रशिक्षित करना, उन्हें सुधारना, लापरवाही की नींद से जगाना, इस्लाम में उनका विश्वास बहाल करना, उन्हें उनके सामने आने वाले खतरों से अवगत कराना, और उनके लिए समय पर और सही समाधान प्रस्तुत करना। इस मदरसे के आशीर्वाद और प्रभाव की निरंतरता अत्यंत आवश्यक है क्योंकि एक सफल मानव और आध्यात्मिक यात्रा के लिए ज्ञान उतना ही आवश्यक है जितना आंखें शरीर के लिए और प्रकाश अंधकार के लिए।
+
+इसलिए, इन महान उद्देश्यों को ध्यान में रखते हुए, मदरसा रहमानिया सुपौल - मुस्लिम उम्माह की युवा पीढ़ी को धर्म के ज्ञान से सजाने और उन्हें नैतिक और आध्यात्मिक प्रशिक्षण प्रदान करने के लिए - हमेशा की तरह, आज गौरव और गरिमा के साथ पूरी तरह से तैयार है, और, अपने उज्ज्वल और चमकदार अतीत को मार्गदर्शक मशाल के रूप में लेते हुए, प्रगति के पथ पर आगे बढ़ रहा है।
+
+वर्तमान में, अल्लाह के कृपा से, मदरसा रहमानिया सुपौल में कुल 15 विभाग चल रहे हैं, जिनमें बड़ी संख्या में छात्र शिक्षा प्राप्त कर रहे हैं। इन सभी छात्रों के प्रशिक्षण और शिक्षण के लिए, 22 अनुभवी शिक्षक कार्यरत हैं। बुजुर्गों के बलिदानों और संघर्षों को मान्यता देते हुए, ज्ञान और ज्ञानोदय के इस पालना के जिम्मेदार अधिकारी अभी भी इसे और भी अधिक ऊंचाइयों पर ले जाने और इसे आधुनिक युग की सभी आवश्यकताओं से लैस करने के लिए दृढ़ हैं।
+
+इसलिए, समुदाय और राष्ट्र के सहानुभूति रखने वालों से अनुरोध है कि - इसके विकास के लिए - एक साहसी और उत्साहवर्धक कदम आगे बढ़ाएं, और इसके पूर्ण पोषण और सकारात्मक क्रांति लाने के लिए तैयार खड़े हों।
+
+लॉकडाउन के दौरान दान न जमा होने के कारण, मदरसे को दो करोड़ रुपये का नुकसान हुआ, जिसकी अभी तक भरपाई नहीं हुई है। इसलिए, हम सभी समर्थकों से अपील करते हैं कि वे हर तरह की जकात, दान और दान के जरिए मदरसे को अपना पूरा सहयोग दें। अल्लाह आपको इसका सबसे अच्छा इनाम दे।
+
+मैं मदरसा रहमानिया सुपौल के सभी benefactors का हार्दिक धन्यवाद करता हूं। अल्लाह आप सभी को अच्छा करने की सर्वोत्तम क्षमता प्रदान करता रहे और आपको अपनी भलाई से आशीर्वाद दे। आमीन, थुम्मा आमीन।
+        </div>
+
+        <div class="signature">
+          <p>
+          वस्सलाम<br>
+          मुहम्मद शहाबुद्दीन नदवी अज़-हारी<br>
+          कार्यवाहक मोहतमिम (प्रशासक)<br>
+          मदरसा रहमानिया सुपौल<br>
+          बिरौल, जिला दरभंगा, बिहार
+          </p>
+        </div>
+      </div>
+
+      <!-- Arabic Content -->
+      <div class="language-content" data-lang="ar">
+        <h1 class="title">المدرسة الرحمانية سوباول</h1>
+        <div class="subtitle">(إحدى المؤسسات القديمة والعظيمة والمعروفة في شمال الهند)</div>
+
+        <div class="content">
+مكتب البريد: بيرول، منطقة داربهانغا، بيهار — الرمز البريدي: 847203
+
+المدرسة الرحمانية سوباول هي أكبر مؤسسة مركزية وواحدة من أقدم المؤسسات في شمال الهند. هنا، زار علماء الهند البارزون من وقت لآخر، وبعد مراقبة المدرسة ونظامها التعليمي، أعربوا عن سعادتهم الكبيرة واضطروا لقول إن "المدرسة الرحمانية سوباول هي بالفعل القلب النابض للأمة المسلمة في شمال بيهار."
+
+إنها مليئة بالفضائل - تثقيف وتدريب المجتمع المسلم، وإصلاحهم، وإيقاظهم من سبات الإهمال، واستعادة ثقتهم في الإسلام، وتوعيتهم بالمخاطر التي يواجهونها، وتقديم الحلول في الوقت المناسب والصحيحة لهم. استمرار بركات وتأثير هذه المدرسة ضروري للغاية لأنه بالنسبة لرحلة إنسانية وروحية ناجحة، فإن المعرفة ضرورية مثل العيون للجسم والنور للظلام.
+
+لذلك، مع مراعاة هذه الأهداف العظيمة، فإن المدرسة الرحمانية سوباول - لتزيين الجيل الشاب من الأمة المسلمة بمعرفة الدين وتزويدهم بالتدريب الأخلاقي والروحي - هي، كما هو الحال دائمًا، مستعدة بالكامل اليوم بالمجد والكرامة، وتأخذ ماضيها المشرق واللامع كمشعل إرشادي، وهي تتقدم على طريق التقدم.
+
+في الوقت الحالي، بفضل الله، هناك ما مجموعه 15 قسمًا تعمل في المدرسة الرحمانية سوباول، حيث يحصل عدد كبير من الطلاب على التعليم. لتدريب وتعليم كل هؤلاء الطلاب، يعمل 22 مدرسًا من ذوي الخبرة. معترفًا بتضحيات وكفاح الأكبر سناً، لا تزال السلطات المسؤولة في مهد المعرفة والتنوير هذه مصممة على أن تصل إلى آفاق أعلى وتجهيزها بجميع متطلبات العصر الحديث.
+
+لذلك، نطلب من متعاطفي المجتمع والأمة أن يتقدموا بخطوة شجاعة ومشجعة من أجل تنميتها، وأن يكونوا مستعدين لرعايتها الكاملة وإحداث ثورة إيجابية.
+
+بسبب عدم جمع التبرعات خلال الإغلاق، عانت المدرسة من خسارة قدرها كرور روبية، والتي لم يتم تعويضها بعد. لذلك، نناشد جميع المؤيدين لتقديم كامل تعاونهم للمدرسة من خلال جميع أنواع الزكاة والتبرعات والمساهمات الخيرية. جعل الله لكم الأجر الجزيل على ذلك.
+
+أشكر بصدق جميع المحسنين للمدرسة الرحمانية سوباول. جعل الله لكم جميعًا أفضل القدرة على فعل الخير وبارككم بفضله. آمين، ثم آمين.
+        </div>
+
+        <div class="signature">
+          <p>
+          والسلام<br>
+          محمد شهاب الدين الندوي الأزهري<br>
+          القائم مقام المحتّم (المسؤول الإداري)<br>
+          المدرسة الرحمانية سوباول<br>
+          بيرول، منطقة داربهانغا، بيهار
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <div class="pattern"></div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const langButtons = document.querySelectorAll('.lang-btn');
+      const langContents = document.querySelectorAll('.language-content');
+      const card = document.getElementById('content-card');
+      
+      // Set initial font family
+      updateFontFamily('en');
+      
+      langButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const lang = this.getAttribute('data-lang');
+          
+          // Update active button
+          langButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Show selected language content
+          langContents.forEach(content => {
+            content.classList.remove('active');
+            if (content.getAttribute('data-lang') === lang) {
+              content.classList.add('active');
+            }
+          });
+          
+          // Update text direction and font
+          if (lang === 'ur' || lang === 'ar') {
+            card.classList.add('rtl');
+          } else {
+            card.classList.remove('rtl');
+          }
+          
+          updateFontFamily(lang);
+          
+          // Add animation effect
+          card.style.animation = 'none';
+          setTimeout(() => {
+            card.style.animation = 'fadeInUp 0.5s ease forwards';
+          }, 10);
+        });
+      });
+      
+      function updateFontFamily(lang) {
+        switch(lang) {
+          case 'en':
+            card.style.fontFamily = "'Merriweather', serif";
+            break;
+          case 'ur':
+            card.style.fontFamily = "'Noto Nastaliq Urdu', serif";
+            break;
+          case 'hi':
+            card.style.fontFamily = "'Noto Sans Devanagari', serif";
+            break;
+          case 'ar':
+            card.style.fontFamily = "'Noto Naskh Arabic', serif";
+            break;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
